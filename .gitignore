@@ -1,0 +1,17 @@
+# Node dependencies and build output
+node_modules/
+dist/
+
+# Terraform local and state files
+.terraform/
+*.tfstate
+*.tfstate.*
+
+# Environment / secret files
+.env
+.env.*
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
