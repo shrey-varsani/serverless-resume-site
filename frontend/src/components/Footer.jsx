@@ -1,4 +1,5 @@
 import { RESUME_PROFILE } from '../data/resume';
+import { VisitorCounter } from './VisitorCounter';
 
 export function Footer({ onCopyEmail, onOpenContact, visitorCounter }) {
   return (
@@ -9,13 +10,8 @@ export function Footer({ onCopyEmail, onOpenContact, visitorCounter }) {
           <span className="md:hidden">{RESUME_PROFILE.footerMetaShort}</span>
         </span>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-          {/* Day 3 visitor counter slot — wire API Gateway + Lambda + DynamoDB here */}
-          <span
-            className="visitor-counter-slot font-label text-[11px] lg:text-[12px] font-medium text-on-surface-variant tabular-nums"
-            data-slot="visitor-counter"
-            aria-live="polite"
-          >
-            {visitorCounter ?? 'Views: —'}
+          <span className="visitor-counter-slot" data-slot="visitor-counter" aria-live="polite">
+            {visitorCounter ?? <VisitorCounter />}
           </span>
           <span aria-hidden="true" className="text-outline-variant">
             ·
