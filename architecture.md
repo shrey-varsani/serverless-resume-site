@@ -41,7 +41,7 @@ On every `push` and `pull_request` to `main`, [`.github/workflows/ci.yml`](./.gi
 | :--- | :--- | :--- |
 | **`frontend`** | `frontend/` | `npm ci`, `npm run lint` (`oxlint`), `npm run build` (`vite build`) |
 | **`backend`** | repo root | `node --check backend/handler.js`, `node --check backend/server.js`, `node --test backend/handler.test.js` |
-| **`terraform`** | `infra/` | `terraform fmt -check`, `terraform init -backend=false -input=false`, `terraform validate`, and Trivy IaC config scan (`aquasecurity/trivy-action@0.28.0`, `scan-type: 'config'`, `scan-ref: './infra'`, `format: 'table'`, `severity: 'HIGH,CRITICAL'`, `exit-code: '0'`) |
+| **`terraform`** | `infra/` | `terraform fmt -check`, `terraform init -backend=false -input=false`, `terraform validate`, and Trivy IaC config scan (`aquasecurity/trivy-action` pinned to commit SHA for `v0.35.0`, `scan-type: 'config'`, `scan-ref: './infra'`, `format: 'table'`, `severity: 'HIGH,CRITICAL'`, `exit-code: '0'`) |
 
 Trivy runs with `exit-code: '0'` so findings are reported clearly in the table output without failing CI on expected offline-demo warnings (for example, S3 public-read hosting prior to adding CloudFront or permissive demo CORS).
 
