@@ -20,6 +20,7 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci
+      - run: npm run lint
       - run: npm run build
 
   backend:
@@ -31,6 +32,7 @@ jobs:
           node-version: '22'
       - run: node --check backend/handler.js
       - run: node --check backend/server.js
+      - run: node --test backend/handler.test.js
 
   terraform:
     runs-on: ubuntu-latest
@@ -43,3 +45,11 @@ jobs:
       - run: terraform fmt -check
       - run: terraform init -backend=false -input=false
       - run: terraform validate
+      - name: Trivy IaC config scan
+        uses: aquasecurity/trivy-action@0.28.0
+        with:
+          scan-type: 'config'
+          scan-ref: './infra'
+          format: 'table'
+          severity: 'HIGH,CRITICAL'
+          exit-code: '0'
