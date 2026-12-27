@@ -1,5 +1,7 @@
 # Serverless Resume Site
 
+![CI](https://github.com/shrey-varsani/serverless-resume-site/actions/workflows/ci.yml/badge.svg)
+
 A portfolio/resume web app paired with a visitor counter API and Terraform infrastructure definitions, built around a **local-first, zero-cost validation workflow**. You can run the app, test the API, build the frontend, and validate the Terraform configuration locally and in CI without an AWS account or deployed cloud resources.
 
 > **Current status:** Local development, Terraform validation, and GitHub Actions CI are set up in this repository. No live AWS environment is deployed yet.
