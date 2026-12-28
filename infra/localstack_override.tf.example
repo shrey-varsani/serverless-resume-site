@@ -1,0 +1,42 @@
+# LocalStack override example for testing Terraform locally at $0 cost.
+#
+# HOW IT WORKS:
+# Terraform automatically loads any file named `override.tf` (or `*_override.tf`)
+# and merges it on top of `providers.tf`. Because this file ends in `.example`,
+# Terraform ignores it until you copy it to `infra/override.tf`.
+#
+# To use it:
+#   Copy-Item infra/localstack_override.tf.example infra/override.tf
+#
+# `infra/override.tf` and `infra/*_override.tf` are listed in `.gitignore` so
+# local testing settings are never accidentally committed to GitHub.
+#
+# IMPORTANT: Delete `infra/override.tf` when you finish testing locally.
+
+provider "aws" {
+  # Dummy credentials accepted by LocalStack (never real AWS keys).
+  access_key = "test"
+  secret_key = "test"
+
+  # Skip checks that normally contact real AWS accounts or EC2 metadata.
+  skip_credentials_validation = true
+  skip_metadata_api_check     = true
+  skip_requesting_account_id  = true
+
+  # LocalStack expects path-style S3 URLs (http://localhost:4566/bucket-name)
+  # instead of virtual-hosted-style URLs (http://bucket-name.localhost:4566).
+  s3_use_path_style = true
+
+  # Redirect AWS service API calls to the local LocalStack gateway.
+  endpoints {
+    s3           = "http://localhost:4566"
+    dynamodb     = "http://localhost:4566"
+    iam          = "http://localhost:4566"
+    lambda       = "http://localhost:4566"
+    apigatewayv2 = "http://localhost:4566"
+
+    # Optional: infra/main.tf also creates an aws_cloudwatch_log_group resource.
+    # Uncomment the line below if terraform apply tries to reach real AWS Logs:
+    # cloudwatchlogs = "http://localhost:4566"
+  }
+}

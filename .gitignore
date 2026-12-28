@@ -6,6 +6,8 @@ dist/
 .terraform/
 *.tfstate
 *.tfstate.*
+infra/override.tf
+infra/*_override.tf
 
 # Environment / secret files
 .env
