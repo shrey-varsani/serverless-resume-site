@@ -142,7 +142,7 @@ export const CASE_STUDIES = [
     kicker: 'S3 · CLOUDFRONT · LAMBDA · DYNAMODB',
     title: 'Serverless Resume Site with CI/CD',
     summary:
-      'Built a globally cached static resume hosted on AWS S3 behind CloudFront, designed to pair with an atomic DynamoDB visitor counter served through API Gateway and Lambda, with infrastructure defined in Terraform and deployed via GitHub Actions.',
+      'Built a static resume platform (12 React components) paired with a 0-dependency Node.js visitor counter API, 15 Terraform-defined AWS resources, and 3 automated GitHub Actions CI jobs for $0 offline validation.',
     tags: [
       'React',
       'AWS S3',
@@ -161,10 +161,10 @@ export const CASE_STUDIES = [
     problem:
       'Running a traditional server for a personal resume wastes idle compute and requires manual patching, certificate renewal, and deployment steps on every content update.',
     architecture: [
-      'Bundled a React + Vite + Tailwind static frontend into dist/ and served it from a private AWS S3 bucket behind CloudFront CDN.',
-      'Designed the visitor counter API path (API Gateway → AWS Lambda → DynamoDB) using atomic counter increments (slot ready in Footer.jsx for Day 3 integration).',
-      'Defined storage, CDN, API, compute, and database resources declaratively using Terraform.',
-      'Planned GitHub Actions workflows to build static assets, sync to S3, invalidate CloudFront cache, and deploy backend updates on push.',
+      'Built an offline-safe static resume site with 12 modular React + Vite + Tailwind CSS components, gracefully falling back to offline mode when the counter API is unreachable.',
+      'Simulated AWS Lambda and DynamoDB locally with 0 external npm dependencies by writing a Node.js visitor counter API (GET/POST /views, OPTIONS CORS) backed by JSON file persistence.',
+      'Codified 15 Terraform resources across 5 AWS layers (S3, DynamoDB, CloudWatch/IAM, Lambda, API Gateway HTTP API v2) with IAM scoped to 2 DynamoDB actions and 2 log actions for repeatable, credential-free validation.',
+      'Automated build, syntax, and IaC checks across 3 independent GitHub Actions CI jobs on every push and pull request to main, catching errors early at $0 cloud cost.',
     ],
     tradeoffs:
       'Static hosting with edge caching requires cache invalidation after updates and a separate serverless API endpoint for dynamic state like the visitor counter.',
@@ -417,7 +417,7 @@ export const EXPERIENCE = [
     location: 'github.com/shrey-varsani',
     role: 'Independent Builder — Cloud, DevOps & Backend',
     bullets: [
-      'Designing and deploying a serverless resume platform on AWS S3, CloudFront, API Gateway, Lambda, and DynamoDB with Terraform and GitHub Actions.',
+      'Built a serverless resume platform with 12 React components, a 0-dependency Node.js visitor counter API, 15 Terraform-defined AWS resources (S3, DynamoDB, Lambda, IAM, API Gateway v2), and 3 GitHub Actions CI jobs validated offline at $0 cloud cost.',
       'Implementing a multi-AZ three-tier web application architecture and a Redis + PostgreSQL distributed task queue & job scheduler.',
     ],
     stack: [
